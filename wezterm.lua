@@ -69,6 +69,9 @@ end
 
 if isWindows then
   config.default_prog = windows_default_prog()
+  config.set_environment_variables = {
+    MSYSTEM = 'UCRT64',
+  }
   -- Windows: PowerShell 起動用のランチメニュー
   local launch_menu = {}
   -- PowerShell 7 (pwsh) があれば追加
