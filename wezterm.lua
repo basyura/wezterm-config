@@ -2,6 +2,7 @@ local wezterm = require 'wezterm'
 local config = wezterm.config_builder()
 local act = wezterm.action
 local isWindows = wezterm.target_triple:find("windows") ~= nil
+local is_macos = wezterm.target_triple:find('darwin') ~= nil
 
 -- 設定をマージするユーティリティ関数
 -- テーブル同士の場合は「既に存在するキーのみ」を再帰的に上書きする。
@@ -58,6 +59,7 @@ end
 
 local function windows_default_prog()
   local candidates = {
+    'C:/svn/git-sdk/usr/bin/zsh.exe',
     'C:/git-sdk-64/usr/bin/zsh.exe',
     'C:/dev/gitsdk/usr/bin/zsh.exe',
     'C:/dev/git-sdk/usr/bin/zsh.exe',
@@ -127,6 +129,16 @@ else
   })
 end
 
+if is_macos then
+  config.window_decorations = 'INTEGRATED_BUTTONS|RESIZE'
+  config.integrated_title_button_style = 'MacOsNative'
+  config.use_fancy_tab_bar = true
+  config.window_frame = {
+    active_titlebar_bg = '#000000',
+    inactive_titlebar_bg = '#000000',
+  }
+end
+
 -- term
 merge_config({
   audible_bell = "Disabled",
@@ -147,6 +159,7 @@ merge_config({
     saturation = 1.0,
   },
   colors = {
+    background = is_macos and '#000000' or nil,
     foreground = '#e0e0e0',
     cursor_border = 'black', -- カーソル枠線色（ブロックカーソル用）
     cursor_fg = 'black', -- カーソル上の文字色（反転色）
