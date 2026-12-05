@@ -73,6 +73,7 @@ if isWindows then
   config.default_prog = windows_default_prog()
   config.set_environment_variables = {
     MSYSTEM = 'UCRT64',
+    CHERE_INVOKING = '1',
   }
   -- Windows: PowerShell 起動用のランチメニュー
   local launch_menu = {}
